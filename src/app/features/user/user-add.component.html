@@ -1,0 +1,102 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        {{ isEdit ? 'Edit User' : 'Add User' }}
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Users
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            {{ isEdit ? 'Edit User' : 'Add User' }}
+        </li>
+    </ol>
+</div>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <mat-card class="add-user-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+        <mat-card-content>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="main-label d-block fw-medium text-black">
+                            Email Address
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter email address
+                            </mat-label>
+                            <input matInput formControlName="email" placeholder="E.g. olivia@trezo.com">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="main-label d-block fw-medium text-black">
+                            First Name
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter first name
+                            </mat-label>
+                            <input matInput formControlName="firstName" placeholder="E.g. Olivia">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="main-label d-block fw-medium text-black">
+                            Last Name
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter last name
+                            </mat-label>
+                            <input matInput formControlName="lastName" placeholder="E.g. John">
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="main-label d-block fw-medium text-black">
+                            Role
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select role
+                            </mat-label>
+                            <mat-select formControlName="role">
+                                <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <mat-card class="mb-25 border-radius d-block bg-transparent p-0 border-0 shadow-none">
+        <mat-card-content>
+            <div class="form-btn-box">
+                <button type="button" mat-button color="warn" (click)="cancel()">
+                    Cancel
+                </button>
+                <button type="submit" mat-button color="primary" [disabled]="userForm.invalid || loading">
+                    <i class="material-symbols-outlined">
+                        {{ isEdit ? 'edit' : 'add' }}
+                    </i>
+                    {{ isEdit ? 'Update User' : 'Add User' }}
+                </button>
+            </div>
+            <div *ngIf="loading" class="mt-3">Saving user...</div>
+            <div *ngIf="error" class="alert alert-danger mt-2">{{error}}</div>
+        </mat-card-content>
+    </mat-card>
+</form>

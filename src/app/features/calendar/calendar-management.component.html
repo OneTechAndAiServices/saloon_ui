@@ -1,0 +1,289 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Calendar Management
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Calendar
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Management
+        </li>
+    </ol>
+</div>
+
+<!-- Header Section -->
+<div class="calendar-header mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="header-left">
+            <h1 class="mb-1">Calendar Management</h1>
+            <p class="text-muted mb-0">Manage appointments and staff schedules.</p>
+        </div>
+        <div class="header-right">
+            <button mat-flat-button class="new-appointment-btn" (click)="addNewAppointment()">
+                <i class="material-symbols-outlined mr-2">add</i>
+                New Appointment
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Control Bar -->
+<div class="control-bar mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <!-- Filter Dropdown -->
+        <div class="d-flex align-items-center">
+            <mat-form-field class="filter-field">
+                <mat-label>
+                    <i class="material-symbols-outlined mr-2">filter_list</i>
+                    Filter
+                </mat-label>
+                <mat-select [(ngModel)]="selectedFilter" (selectionChange)="onFilterChange($event.value)">
+                    <mat-option value="all">All Appointments</mat-option>
+                    <mat-option value="confirmed">Confirmed</mat-option>
+                    <mat-option value="pending">Pending</mat-option>
+                    <mat-option value="in-progress">In Progress</mat-option>
+                    <mat-option value="completed">Completed</mat-option>
+                    <mat-option value="cancelled">Cancelled</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- View Toggle -->
+        <div class="view-toggle">
+            <button mat-button 
+                    [class.active]="currentView === 'dayGridMonth'" 
+                    (click)="onViewChange('dayGridMonth')">
+                Month
+            </button>
+            <button mat-button 
+                    [class.active]="currentView === 'timeGridWeek'" 
+                    (click)="onViewChange('timeGridWeek')">
+                Week
+            </button>
+            <button mat-button 
+                    [class.active]="currentView === 'timeGridDay'" 
+                    (click)="onViewChange('timeGridDay')">
+                Day
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-section mb-4">
+    <div class="row">
+        <!-- Status Legend -->
+        <div class="col-12 mb-3">
+            <mat-card class="status-legend">
+                <mat-card-content>
+                    <div class="d-flex align-items-center">
+                        <span class="legend-item">
+                            <span class="status-dot confirmed"></span>
+                            Confirmed
+                        </span>
+                        <span class="legend-item">
+                            <span class="status-dot in-progress"></span>
+                            In Progress
+                        </span>
+                        <span class="legend-item">
+                            <span class="status-dot pending"></span>
+                            Pending
+                        </span>
+                        <span class="legend-item">
+                            <span class="status-dot cancelled"></span>
+                            Cancelled
+                        </span>
+                        <span class="legend-item">
+                            <span class="status-dot completed"></span>
+                            Completed
+                        </span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Today's Stats -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+            <mat-card class="stat-card">
+                <mat-card-content>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="material-symbols-outlined text-primary mr-2">calendar_today</i>
+                        <h6 class="mb-0">Today's Stats</h6>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Total Appointments:</span>
+                        <span class="fw-bold">{{ todayStats.total }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Confirmed:</span>
+                        <span class="text-success fw-bold">{{ todayStats.confirmed }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Pending:</span>
+                        <span class="text-warning fw-bold">{{ todayStats.pending }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between">
+                        <span>Cancelled:</span>
+                        <span class="text-danger fw-bold">{{ todayStats.cancelled }}</span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Time Utilization -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+            <mat-card class="stat-card">
+                <mat-card-content>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="material-symbols-outlined text-info mr-2">schedule</i>
+                        <h6 class="mb-0">Time Utilization</h6>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Booked Hours:</span>
+                        <span class="fw-bold">{{ timeUtilization.bookedHours }}h</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Available Hours:</span>
+                        <span class="fw-bold">{{ timeUtilization.availableHours }}h</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between">
+                        <span>Utilization Rate:</span>
+                        <span class="text-success fw-bold">{{ timeUtilization.utilizationRate }}%</span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Staff Status -->
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+            <mat-card class="stat-card">
+                <mat-card-content>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="material-symbols-outlined text-purple mr-2">people</i>
+                        <h6 class="mb-0">Staff Status</h6>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>On Duty:</span>
+                        <span class="text-success fw-bold">{{ staffStatus.onDuty }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between mb-2">
+                        <span>Break:</span>
+                        <span class="text-warning fw-bold">{{ staffStatus.break }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between">
+                        <span>Off Duty:</span>
+                        <span class="text-muted fw-bold">{{ staffStatus.offDuty }}</span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar Grid -->
+<div class="row">
+    <div class="col-xxxl-8">
+        <mat-card
+            class="full-calendar-card mb-25 border-radius d-block bg-white border-0 shadow-none"
+            [class.component-dark-theme]="themeService.isDark()"
+        >
+            <mat-card-content>
+                <full-calendar [options]="calendarOptions"></full-calendar>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="col-xxxl-4 col-lg-5 col-md-12">
+        <!-- Working Schedule -->
+        <mat-card
+            class="calendar-working-schedule-card mb-25 border-radius d-block bg-white border-0 shadow-none"
+            [class.component-rtl-enabled]="themeService.isRTLEnabled()"
+            [class.component-dark-theme]="themeService.isDark()"
+        >
+            <mat-card-header>
+                <mat-card-title>
+                    <h5 class="mb-0">
+                        Working Schedule
+                    </h5>
+                </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="mini-calendar mb-3">
+                    <div class="calendar-header d-flex justify-content-between align-items-center mb-2">
+                        <button mat-icon-button (click)="previousMonth()">
+                            <i class="material-symbols-outlined">chevron_left</i>
+                        </button>
+                        <h6 class="mb-0">{{ currentMonthYear }}</h6>
+                        <button mat-icon-button (click)="nextMonth()">
+                            <i class="material-symbols-outlined">chevron_right</i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekdays">
+                            <div class="weekday" *ngFor="let day of weekDays">{{ day }}</div>
+                        </div>
+                        <div class="calendar-days">
+                            <div class="calendar-day" 
+                                 *ngFor="let day of calendarDays" 
+                                 [class.other-month]="!day.isCurrentMonth"
+                                 [class.today]="day.isToday"
+                                 [class.has-events]="day.hasEvents">
+                                {{ day.date }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="upcoming-events">
+                    <span class="title d-block fw-medium">
+                        Upcoming Events:
+                    </span>
+                    <div class="event-item position-relative mb-3">
+                        <h6 class="fw-semibold">
+                            Sarah Johnson - Hair Cut & Style
+                        </h6>
+                        <span>
+                            <span class="text-primary">
+                                1 August 2025
+                            </span>
+                            - 9:00 AM - 10:30 AM
+                        </span>
+                        <span class="badge text-bg-success ms-2">confirmed</span>
+                    </div>
+                    <div class="event-item position-relative mb-3">
+                        <h6 class="fw-semibold">
+                            Jessica Wilson - Classic Facial
+                        </h6>
+                        <span>
+                            <span class="text-primary">
+                                1 August 2025
+                            </span>
+                            - 10:30 AM - 11:30 AM
+                        </span>
+                        <span class="badge text-bg-success ms-2">confirmed</span>
+                    </div>
+                    <div class="event-item position-relative mb-3">
+                        <h6 class="fw-semibold">
+                            Maria Rodriguez - Nail Art & Manicure
+                        </h6>
+                        <span>
+                            <span class="text-primary">
+                                2 August 2025
+                            </span>
+                            - 2:00 PM - 3:00 PM
+                        </span>
+                        <span class="badge text-bg-warning ms-2">pending</span>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div> 

@@ -1,0 +1,459 @@
+// Main container
+.calendar-header {
+  margin-bottom: 2rem;
+  
+  .new-appointment-btn {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 500;
+    
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+    }
+  }
+}
+
+// Control bar styling
+.control-bar {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  .filter-field {
+    min-width: 200px;
+  }
+
+  .view-toggle {
+    display: flex;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+
+    button {
+      border: none;
+      border-radius: 0;
+      padding: 8px 16px;
+      background: white;
+      color: #6c757d;
+      transition: all 0.2s ease;
+
+      &:first-child {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      &:last-child {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      &.active {
+        background: #495057;
+        color: white;
+      }
+
+      &:hover:not(.active) {
+        background: #f8f9fa;
+      }
+    }
+  }
+}
+
+// Statistics section
+.stats-section {
+  margin-bottom: 2rem;
+  
+  .status-legend {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 24px;
+      font-size: 14px;
+      color: #6c757d;
+
+      .status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+
+        &.confirmed { background-color: #4CAF50; }
+        &.in-progress { background-color: #2196F3; }
+        &.pending { background-color: #FF9800; }
+        &.cancelled { background-color: #F44336; }
+        &.completed { background-color: #9E9E9E; }
+      }
+    }
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    height: 100%;
+
+    .stat-item {
+      font-size: 14px;
+      color: #6c757d;
+    }
+  }
+}
+
+// FullCalendar styling
+.full-calendar-card {
+  padding: 20px;
+  margin-bottom: 2rem;
+  
+  .fc {
+    .fc-toolbar {
+      .fc-toolbar-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #495057;
+      }
+
+      .fc-button {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+        color: #495057;
+        border-radius: 6px;
+        font-weight: 500;
+
+        &:hover {
+          background-color: #e9ecef;
+          border-color: #adb5bd;
+        }
+
+        &.fc-button-active {
+          background-color: #ff6b9d;
+          border-color: #ff6b9d;
+          color: white;
+        }
+      }
+    }
+
+    .fc-daygrid-day {
+      &.fc-day-today {
+        background-color: rgba(255, 107, 157, 0.1);
+      }
+    }
+
+    .fc-event {
+      border-radius: 4px;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .fc-event-title {
+        font-weight: 600;
+      }
+
+      .fc-event-time {
+        font-size: 10px;
+        opacity: 0.8;
+      }
+    }
+
+    .fc-timegrid-slot {
+      &.fc-slot-today {
+        background-color: rgba(255, 107, 157, 0.05);
+      }
+    }
+
+    .fc-daygrid-day {
+      &.fc-day-today {
+        background-color: rgba(255, 107, 157, 0.1);
+      }
+    }
+  }
+}
+
+// Working schedule card
+.calendar-working-schedule-card {
+  padding: 20px;
+  
+  .upcoming-events {
+    margin-top: 20px;
+
+    .title {
+      font-size: 14px;
+      color: #495057;
+      margin-bottom: 15px;
+    }
+
+    .event-item {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8f9fa;
+      border-left: 4px solid #ff6b9d;
+      margin-bottom: 10px;
+
+      h6 {
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #495057;
+      }
+
+      span {
+        font-size: 12px;
+        color: #6c757d;
+      }
+
+      .badge {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+    }
+  }
+}
+
+// Status indicator for calendar events
+.status-indicator {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 8px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .control-bar {
+    flex-direction: column;
+    gap: 16px;
+
+    .d-flex {
+      justify-content: center;
+    }
+
+    .view-toggle {
+      margin-top: 16px;
+    }
+  }
+
+  .full-calendar-card {
+    .fc {
+      .fc-toolbar {
+        flex-direction: column;
+        gap: 10px;
+
+        .fc-toolbar-chunk {
+          display: flex;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}
+
+// Dark theme support
+.component-dark-theme {
+  .full-calendar-card {
+    background: #2c3e50 !important;
+    color: #ecf0f1;
+
+    .fc {
+      .fc-toolbar {
+        .fc-toolbar-title {
+          color: #ecf0f1;
+        }
+
+        .fc-button {
+          background-color: #34495e;
+          border-color: #4a5f7a;
+          color: #ecf0f1;
+
+          &:hover {
+            background-color: #4a5f7a;
+          }
+        }
+      }
+
+      .fc-daygrid-day {
+        &.fc-day-today {
+          background-color: rgba(255, 107, 157, 0.2);
+        }
+      }
+    }
+  }
+
+  .calendar-working-schedule-card {
+    background: #2c3e50 !important;
+    color: #ecf0f1;
+
+    .upcoming-events {
+      .event-item {
+        background: #34495e;
+        color: #ecf0f1;
+
+        h6 {
+          color: #ecf0f1;
+        }
+
+        span {
+          color: #bdc3c7;
+        }
+      }
+    }
+  }
+}
+
+// Mini Calendar Styles
+.mini-calendar {
+  .calendar-header {
+    padding: 8px 0;
+    
+    button {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+    }
+    
+    h6 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #495057;
+    }
+  }
+  
+  .calendar-grid {
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 8px;
+      
+      .weekday {
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: #6c757d;
+        padding: 4px 0;
+      }
+    }
+    
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      
+      .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        
+        &:hover {
+          background-color: #f8f9fa;
+        }
+        
+        &.other-month {
+          color: #adb5bd;
+        }
+        
+        &.today {
+          background-color: #ff6b9d;
+          color: white;
+          font-weight: 600;
+        }
+        
+        &.has-events {
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #ff6b9d;
+            border-radius: 50%;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark theme support for mini calendar
+.component-dark-theme {
+  .mini-calendar {
+    .calendar-header {
+      h6 {
+        color: #ecf0f1;
+      }
+      
+      button {
+        &:hover {
+          background-color: #34495e;
+        }
+      }
+    }
+    
+    .calendar-grid {
+      .calendar-weekdays {
+        .weekday {
+          color: #bdc3c7;
+        }
+      }
+      
+      .calendar-days {
+        .calendar-day {
+          color: #ecf0f1;
+          
+          &:hover {
+            background-color: #34495e;
+          }
+          
+          &.other-month {
+            color: #7f8c8d;
+          }
+          
+          &.today {
+            background-color: #ff6b9d;
+            color: white;
+          }
+          
+          &.has-events {
+            &::after {
+              background-color: #ff6b9d;
+            }
+          }
+        }
+      }
+    }
+  }
+} 

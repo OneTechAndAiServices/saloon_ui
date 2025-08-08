@@ -1,0 +1,69 @@
+.booking-container {
+    padding: 24px;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+::ng-deep {
+    .bookings-list-card {
+        .mat-mdc-card-header {
+            .mat-mdc-card-header-text {
+                .mat-mdc-card-title {
+                    line-height: initial;
+                    order: 2;
+                }
+                .mat-mdc-card-subtitle {
+                    order: 1;
+                }
+            }
+        }
+
+     
+    }
+}
+
+// Override template styles only where needed
+::ng-deep .mat-mdc-select-panel {
+    .mat-mdc-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        i {
+            font-size: 18px;
+            color: #7f8c8d;
+            flex-shrink: 0;
+        }
+
+        &.mat-mdc-option-active {
+            i {
+                color: #ff6b9d;
+            }
+        }
+
+        &.mat-mdc-selected {
+            i {
+                color: #ffffff;
+            }
+        }
+    }
+}
+
+/* Max width 767px */
+@media only screen and (max-width : 767px) {
+
+    ::ng-deep {
+        .bookings-list-card {
+            .mat-mdc-card-header {
+                .mat-mdc-card-header-text {
+                    display: block;
+                }
+            }
+        }
+
+        .search-field {
+            width: 100%;
+        }
+    }
+
+} 

@@ -1,0 +1,835 @@
+.dashboard-container {
+    padding: 24px;
+    background: #f5f7fa;
+    min-height: 100vh;
+
+    .header-card {
+        margin-bottom: 32px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        background: #ffffff;
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .header-left {
+                h1 {
+                    font-size: 32px;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    margin-bottom: 8px;
+                }
+
+                p {
+                    font-size: 16px;
+                    color: #7f8c8d;
+                    margin: 0;
+                }
+            }
+
+            .header-right {
+                .date-display {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 16px;
+                    font-weight: 500;
+                    color: #34495e;
+                    background: #ffffff;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+                    i {
+                        color: #3498db;
+                    }
+                }
+            }
+        }
+    }
+
+    .metrics-section {
+        margin-bottom: 32px;
+
+        .metric-card {
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+            &:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            }
+
+            .metric-content {
+                display: flex;
+                align-items: center;
+                padding: 8px;
+
+                .metric-icon {
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin-right: 16px;
+
+                    i {
+                        font-size: 28px;
+                        color: #ffffff;
+                    }
+
+                    &.calendar {
+                        background: linear-gradient(135deg, #3498db, #2980b9);
+                    }
+
+                    &.workers {
+                        background: linear-gradient(135deg, #e74c3c, #c0392b);
+                    }
+
+                    &.revenue {
+                        background: linear-gradient(135deg, #27ae60, #229954);
+                    }
+
+                    &.clients {
+                        background: linear-gradient(135deg, #9b59b6, #8e44ad);
+                    }
+                }
+
+                .metric-details {
+                    flex: 1;
+
+                    h3 {
+                        font-size: 28px;
+                        font-weight: 700;
+                        color: #2c3e50;
+                        margin: 0 0 4px 0;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        color: #7f8c8d;
+                        margin: 0 0 8px 0;
+                    }
+
+                    .change {
+                        font-size: 12px;
+                        font-weight: 500;
+                        padding: 4px 8px;
+                        border-radius: 12px;
+
+                        &.positive {
+                            background: #d5f4e6;
+                            color: #27ae60;
+                        }
+
+                        &.negative {
+                            background: #fadbd8;
+                            color: #e74c3c;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .main-content {
+        .appointments-card {
+            margin-bottom: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+
+            mat-card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 24px 24px 0 24px;
+
+                mat-card-title {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: #2c3e50;
+                    margin: 0;
+
+                    i {
+                        color: #3498db;
+                    }
+                }
+
+                .header-actions {
+                    .view-all-btn {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        color: #3498db;
+                        font-weight: 500;
+
+                        i {
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+
+            mat-card-content {
+                padding: 24px;
+
+                .appointments-list {
+                    .appointment-item {
+                        display: flex;
+                        align-items: center;
+                        padding: 16px 0;
+                        border-bottom: 1px solid #ecf0f1;
+
+                        &:last-child {
+                            border-bottom: none;
+                        }
+
+                        .appointment-time {
+                            width: 80px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: #34495e;
+                        }
+
+                        .appointment-details {
+                            flex: 1;
+                            margin: 0 16px;
+
+                            .client-info {
+                                display: flex;
+                                align-items: center;
+                                margin-bottom: 4px;
+
+                                .status-icon {
+                                    font-size: 20px;
+                                    margin-right: 8px;
+
+                                    &.confirmed {
+                                        color: #27ae60;
+                                    }
+
+                                    &.in-progress {
+                                        color: #3498db;
+                                    }
+
+                                    &.pending {
+                                        color: #f39c12;
+                                    }
+                                }
+
+                                .client-name {
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    color: #2c3e50;
+                                }
+                            }
+
+                            .service-info {
+                                font-size: 14px;
+                                color: #7f8c8d;
+                            }
+                        }
+
+                        .appointment-status {
+                            .status-badge {
+                                padding: 6px 12px;
+                                border-radius: 16px;
+                                font-size: 12px;
+                                font-weight: 500;
+
+                                &.confirmed {
+                                    background: #d5f4e6;
+                                    color: #27ae60;
+                                }
+
+                                &.in-progress {
+                                    background: #d6eaf8;
+                                    color: #3498db;
+                                }
+
+                                &.pending {
+                                    background: #fef9e7;
+                                    color: #f39c12;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .info-card {
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background: #ffffff;
+
+            mat-card-header {
+                padding: 24px 24px 0 24px;
+
+                mat-card-title {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    font-size: 18px;
+                    font-weight: 600;
+                    color: #2c3e50;
+                    margin: 0;
+
+                    i {
+                        color: #3498db;
+                    }
+                }
+            }
+
+            mat-card-content {
+                padding: 24px;
+
+                .action-list {
+                    .action-item {
+                        display: flex;
+                        align-items: center;
+                        width: 100%;
+                        padding: 12px 0;
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        transition: color 0.3s ease;
+                        text-align: left;
+                        color: #2c3e50;
+
+                        &:hover {
+                            color: #3498db;
+                        }
+
+                        i {
+                            font-size: 20px;
+                            margin-right: 12px;
+                            color: #7f8c8d;
+                        }
+
+                        span {
+                            font-size: 14px;
+                            font-weight: 500;
+                        }
+                    }
+                }
+
+                .activity-list {
+                    .activity-item {
+                        display: flex;
+                        align-items: center;
+                        padding: 8px 0;
+
+                        .activity-bullet {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 50%;
+                            margin-right: 12px;
+
+                            &.green {
+                                background: #27ae60;
+                            }
+
+                            &.blue {
+                                background: #3498db;
+                            }
+
+                            &.orange {
+                                background: #f39c12;
+                            }
+
+                            &.purple {
+                                background: #9b59b6;
+                            }
+                        }
+
+                        span {
+                            font-size: 14px;
+                            color: #2c3e50;
+                        }
+                    }
+                }
+
+                .alerts-list {
+                    .alert-item {
+                        display: flex;
+                        align-items: flex-start;
+                        padding: 12px 0;
+
+                        .alert-icon {
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin-right: 12px;
+                            flex-shrink: 0;
+
+                            i {
+                                font-size: 20px;
+                                color: #ffffff;
+                            }
+
+                            &.orange {
+                                background: #f39c12;
+                            }
+
+                            &.green {
+                                background: #27ae60;
+                            }
+                        }
+
+                        .alert-content {
+                            flex: 1;
+
+                            .alert-title {
+                                font-size: 14px;
+                                font-weight: 600;
+                                color: #2c3e50;
+                                margin-bottom: 4px;
+                            }
+
+                            .alert-subtitle {
+                                font-size: 12px;
+                                color: #7f8c8d;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Max width 767px */
+@media only screen and (max-width: 767px) {
+    .dashboard-container {
+        padding: 16px;
+
+        .header-card {
+            margin-bottom: 24px;
+
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+
+                .header-left {
+                    h1 {
+                        font-size: 24px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                    }
+                }
+
+                .header-right {
+                    .date-display {
+                        font-size: 14px;
+                        padding: 8px 16px;
+                    }
+                }
+            }
+        }
+
+        .metrics-section {
+            margin-bottom: 24px;
+
+            .metric-card {
+                margin-bottom: 16px;
+
+                .metric-content {
+                    .metric-icon {
+                        width: 50px;
+                        height: 50px;
+                        margin-right: 12px;
+
+                        i {
+                            font-size: 24px;
+                        }
+                    }
+
+                    .metric-details {
+                        h3 {
+                            font-size: 24px;
+                        }
+
+                        p {
+                            font-size: 12px;
+                        }
+
+                        .change {
+                            font-size: 11px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .main-content {
+            .appointments-card {
+                margin-bottom: 24px;
+
+                mat-card-header {
+                    padding: 16px 16px 0 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 12px;
+
+                    mat-card-title {
+                        font-size: 18px;
+                    }
+                }
+
+                mat-card-content {
+                    padding: 16px;
+
+                    .appointments-list {
+                        .appointment-item {
+                            flex-direction: column;
+                            align-items: flex-start;
+                            gap: 8px;
+
+                            .appointment-time {
+                                width: auto;
+                                font-size: 12px;
+                            }
+
+                            .appointment-details {
+                                margin: 0;
+                                width: 100%;
+
+                                .client-info {
+                                    .client-name {
+                                        font-size: 14px;
+                                    }
+                                }
+
+                                .service-info {
+                                    font-size: 12px;
+                                }
+                            }
+
+                            .appointment-status {
+                                align-self: flex-end;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .info-card {
+                margin-bottom: 16px;
+
+                mat-card-header {
+                    padding: 16px 16px 0 16px;
+
+                    mat-card-title {
+                        font-size: 16px;
+                    }
+                }
+
+                mat-card-content {
+                    padding: 16px;
+
+                    .action-list {
+                        .action-item {
+                            padding: 8px 0;
+
+                            i {
+                                font-size: 18px;
+                                margin-right: 10px;
+                            }
+
+                            span {
+                                font-size: 13px;
+                            }
+                        }
+                    }
+
+                    .activity-list {
+                        .activity-item {
+                            padding: 6px 0;
+
+                            span {
+                                font-size: 13px;
+                            }
+                        }
+                    }
+
+                    .alerts-list {
+                        .alert-item {
+                            padding: 8px 0;
+
+                            .alert-icon {
+                                width: 35px;
+                                height: 35px;
+                                margin-right: 10px;
+
+                                i {
+                                    font-size: 18px;
+                                }
+                            }
+
+                            .alert-content {
+                                .alert-title {
+                                    font-size: 13px;
+                                }
+
+                                .alert-subtitle {
+                                    font-size: 11px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Min width 768px to Max width 991px */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .dashboard-container {
+        padding: 20px;
+
+        .header-card {
+            .header-content {
+                .header-left {
+                    h1 {
+                        font-size: 28px;
+                    }
+                }
+            }
+        }
+
+        .metrics-section {
+            .metric-card {
+                .metric-content {
+                    .metric-icon {
+                        width: 55px;
+                        height: 55px;
+
+                        i {
+                            font-size: 26px;
+                        }
+                    }
+
+                    .metric-details {
+                        h3 {
+                            font-size: 26px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Min width 992px to Max width 1199px */
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    .dashboard-container {
+        .main-content {
+            .appointments-card {
+                mat-card-content {
+                    .appointments-list {
+                        .appointment-item {
+                            .appointment-time {
+                                width: 70px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Min width 1200px to Max width 1399px */
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {}
+
+/* Min width 1600px */
+@media only screen and (min-width: 1600px) {
+    .dashboard-container {
+        padding: 32px;
+
+        .header-card {
+            margin-bottom: 40px;
+
+            .header-content {
+                .header-left {
+                    h1 {
+                        font-size: 36px;
+                    }
+
+                    p {
+                        font-size: 18px;
+                    }
+                }
+
+                .header-right {
+                    .date-display {
+                        font-size: 18px;
+                        padding: 16px 24px;
+                    }
+                }
+            }
+        }
+
+        .metrics-section {
+            margin-bottom: 40px;
+
+            .metric-card {
+                margin-bottom: 32px;
+
+                .metric-content {
+                    .metric-icon {
+                        width: 70px;
+                        height: 70px;
+                        margin-right: 20px;
+
+                        i {
+                            font-size: 32px;
+                        }
+                    }
+
+                    .metric-details {
+                        h3 {
+                            font-size: 32px;
+                        }
+
+                        p {
+                            font-size: 16px;
+                        }
+
+                        .change {
+                            font-size: 14px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .main-content {
+            .appointments-card {
+                margin-bottom: 40px;
+
+                mat-card-header {
+                    padding: 32px 32px 0 32px;
+
+                    mat-card-title {
+                        font-size: 24px;
+                    }
+                }
+
+                mat-card-content {
+                    padding: 32px;
+
+                    .appointments-list {
+                        .appointment-item {
+                            padding: 20px 0;
+
+                            .appointment-time {
+                                width: 90px;
+                                font-size: 16px;
+                            }
+
+                            .appointment-details {
+                                margin: 0 20px;
+
+                                .client-info {
+                                    .client-name {
+                                        font-size: 18px;
+                                    }
+                                }
+
+                                .service-info {
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .info-card {
+                margin-bottom: 32px;
+
+                mat-card-header {
+                    padding: 32px 32px 0 32px;
+
+                    mat-card-title {
+                        font-size: 20px;
+                    }
+                }
+
+                mat-card-content {
+                    padding: 32px;
+
+                    .action-list {
+                        .action-item {
+                            padding: 16px 0;
+
+                            i {
+                                font-size: 22px;
+                                margin-right: 16px;
+                            }
+
+                            span {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+
+                    .activity-list {
+                        .activity-item {
+                            padding: 12px 0;
+
+                            span {
+                                font-size: 16px;
+                            }
+                        }
+                    }
+
+                    .alerts-list {
+                        .alert-item {
+                            padding: 16px 0;
+
+                            .alert-icon {
+                                width: 45px;
+                                height: 45px;
+                                margin-right: 16px;
+
+                                i {
+                                    font-size: 22px;
+                                }
+                            }
+
+                            .alert-content {
+                                .alert-title {
+                                    font-size: 16px;
+                                }
+
+                                .alert-subtitle {
+                                    font-size: 14px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+} 

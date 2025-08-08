@@ -1,0 +1,229 @@
+.testimonials-section {
+    padding: 80px 0;
+    background: #ffffff;
+    
+    .section-header {
+        margin-bottom: 60px;
+        
+        h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-size: 18px;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+    }
+    
+    .testimonial-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+        text-align: center;
+        
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .rating {
+            margin-bottom: 20px;
+            
+            i {
+                color: #ffd700;
+                font-size: 24px;
+                margin: 0 2px;
+            }
+        }
+        
+        .quote {
+            font-size: 16px;
+            color: #333333;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .client-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 8px;
+        }
+        
+        .service {
+            font-size: 14px;
+            color: #666666;
+            font-weight: 500;
+        }
+    }
+}
+
+/* Max width 767px */
+@media only screen and (max-width : 767px) {
+    .testimonials-section {
+        padding: 60px 0;
+        
+        .section-header {
+            margin-bottom: 40px;
+            
+            h2 {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+            
+            p {
+                font-size: 16px;
+            }
+        }
+        
+        .testimonial-card {
+            padding: 25px;
+            margin-bottom: 25px;
+            
+            .rating {
+                margin-bottom: 15px;
+                
+                i {
+                    font-size: 20px;
+                }
+            }
+            
+            .quote {
+                font-size: 14px;
+                margin-bottom: 15px;
+                min-height: 70px;
+            }
+            
+            .client-name {
+                font-size: 16px;
+                margin-bottom: 6px;
+            }
+            
+            .service {
+                font-size: 13px;
+            }
+        }
+    }
+}
+
+/* Min width 768px to Max width 991px */
+@media only screen and (min-width : 768px) and (max-width : 991px) {
+    .testimonials-section {
+        padding: 70px 0;
+        
+        .section-header {
+            margin-bottom: 50px;
+            
+            h2 {
+                font-size: 36px;
+            }
+            
+            p {
+                font-size: 17px;
+            }
+        }
+        
+        .testimonial-card {
+            padding: 28px;
+            margin-bottom: 25px;
+            
+            .rating {
+                margin-bottom: 18px;
+                
+                i {
+                    font-size: 22px;
+                }
+            }
+            
+            .quote {
+                font-size: 15px;
+                margin-bottom: 18px;
+                min-height: 75px;
+            }
+            
+            .client-name {
+                font-size: 17px;
+                margin-bottom: 7px;
+            }
+            
+            .service {
+                font-size: 13px;
+            }
+        }
+    }
+}
+
+/* Min width 992px to Max width 1199px */
+@media only screen and (min-width : 992px) and (max-width : 1199px) {
+    .testimonials-section {
+        padding: 75px 0;
+        
+        .section-header h2 {
+            font-size: 38px;
+        }
+    }
+}
+
+/* Min width 1200px to Max width 1399px */
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {}
+
+/* Min width 1600px */
+@media only screen and (min-width: 1600px) {
+    .testimonials-section {
+        padding: 100px 0;
+        
+        .section-header {
+            margin-bottom: 70px;
+            
+            h2 {
+                font-size: 48px;
+            }
+            
+            p {
+                font-size: 20px;
+            }
+        }
+        
+        .testimonial-card {
+            padding: 35px;
+            margin-bottom: 35px;
+            
+            .rating {
+                margin-bottom: 25px;
+                
+                i {
+                    font-size: 28px;
+                }
+            }
+            
+            .quote {
+                font-size: 18px;
+                margin-bottom: 25px;
+                min-height: 90px;
+            }
+            
+            .client-name {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            
+            .service {
+                font-size: 16px;
+            }
+        }
+    }
+}

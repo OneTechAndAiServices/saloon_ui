@@ -1,0 +1,269 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Booking Management
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Business
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Booking Management
+        </li>
+    </ol>
+</div>
+
+<!-- Key Metrics Section -->
+<div class="row mb-25">
+    <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+        <mat-card class="border-radius d-block bg-white border-0 shadow-none">
+            <mat-card-content>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Total Bookings</h6>
+                        <h3 class="mb-0">{{ totalBookings }}</h3>
+                    </div>
+                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="material-symbols-outlined text-muted">calendar_today</i>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+        <mat-card class="border-radius d-block bg-white border-0 shadow-none">
+            <mat-card-content>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Confirmed</h6>
+                        <h3 class="mb-0 text-success">{{ confirmedBookings }}</h3>
+                    </div>
+                    <div class="bg-success-light rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="material-symbols-outlined text-success">check_circle</i>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+        <mat-card class="border-radius d-block bg-white border-0 shadow-none">
+            <mat-card-content>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Pending</h6>
+                        <h3 class="mb-0 text-warning">{{ pendingBookings }}</h3>
+                    </div>
+                    <div class="bg-warning-light rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="material-symbols-outlined text-warning">warning</i>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <div class="col-lg-3 col-md-6 col-sm-12 mb-3">
+        <mat-card class="border-radius d-block bg-white border-0 shadow-none">
+            <mat-card-content>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted mb-1">Revenue</h6>
+                        <h3 class="mb-0 text-primary">{{ totalRevenue }}</h3>
+                    </div>
+                    <div class="bg-primary-light rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="material-symbols-outlined text-primary">attach_money</i>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<!-- Bookings List -->
+<mat-card class="bookings-list-card mb-25 border-radius d-block bg-white border-0 shadow-none">
+    <mat-card-header>
+        <mat-card-title>
+            <button class="add-btn" (click)="addBooking()" mat-button>
+                <i class="material-symbols-outlined">
+                    add
+                </i>
+                Add New Booking
+            </button>
+        </mat-card-title>
+        <mat-card-subtitle>
+            <div class="d-flex align-items-center">
+                <mat-form-field class="min-w-200 mr-15">
+                    <mat-label>Search bookings</mat-label>
+                    <input matInput placeholder="Search bookings here....." (keyup)="applyFilter($event)" #input>
+               
+                </mat-form-field>
+                <mat-form-field class="min-w-200 mr-15">
+                    <mat-label>Status Filter</mat-label>
+                    <mat-select [(ngModel)]="selectedStatus" (selectionChange)="onStatusFilterChange()">
+                        <mat-option value="">All Statuses</mat-option>
+                        <mat-option value="confirmed">Confirmed</mat-option>
+                        <mat-option value="in-progress">In Progress</mat-option>
+                        <mat-option value="pending">Pending</mat-option>
+                        <mat-option value="completed">Completed</mat-option>
+                        <mat-option value="cancelled">Cancelled</mat-option>
+                        <mat-option value="no-show">No Show</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field class="min-w-200">
+                    <mat-label>Date Filter</mat-label>
+                    <mat-select [(ngModel)]="selectedDateFilter" (selectionChange)="onDateFilterChange()">
+                        <mat-option value="">All Dates</mat-option>
+                        <mat-option value="today">Today</mat-option>
+                        <mat-option value="tomorrow">Tomorrow</mat-option>
+                        <mat-option value="this-week">This Week</mat-option>
+                        <mat-option value="next-week">Next Week</mat-option>
+                        <mat-option value="past">Past Appointments</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="table-style-two">
+            <div class="table-responsive">
+                <table mat-table [dataSource]="dataSource">
+
+                    <!-- Select Checkbox Column -->
+                    <ng-container matColumnDef="select">
+                        <th mat-header-cell *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let booking">
+                            <mat-checkbox></mat-checkbox>
+                        </td>
+                    </ng-container>
+
+                    <!-- Booking ID Column -->
+                    <ng-container matColumnDef="bookingId">
+                        <th mat-header-cell *matHeaderCellDef>Booking ID</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="fw-bold">{{ booking.bookingId }}</div>
+                            <div class="text-muted small">{{ booking.creationDate }}</div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Client Column -->
+                    <ng-container matColumnDef="client">
+                        <th mat-header-cell *matHeaderCellDef>Client</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="fw-bold mb-1">{{ booking.client.name }}</div>
+                            <div class="d-flex align-items-center gap-1 text-muted small mb-1">
+                                <i class="material-symbols-outlined">phone</i>
+                                {{ booking.client.phone }}
+                            </div>
+                            <div class="d-flex align-items-center gap-1 text-muted small">
+                                <i class="material-symbols-outlined">email</i>
+                                {{ booking.client.email }}
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Service Column -->
+                    <ng-container matColumnDef="service">
+                        <th mat-header-cell *matHeaderCellDef>Service</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="fw-bold mb-1">{{ booking.service.name }}</div>
+                            <div class="d-flex align-items-center gap-1 text-muted small mb-1">
+                                <i class="material-symbols-outlined">schedule</i>
+                                {{ booking.service.duration }}
+                            </div>
+                            <div class="d-flex align-items-center gap-1 text-muted small">
+                                <i class="material-symbols-outlined">attach_money</i>
+                                {{ booking.service.price }}
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Provider Column -->
+                    <ng-container matColumnDef="provider">
+                        <th mat-header-cell *matHeaderCellDef>Provider</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="material-symbols-outlined text-muted">person</i>
+                                {{ booking.provider }}
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Appointment Column -->
+                    <ng-container matColumnDef="appointment">
+                        <th mat-header-cell *matHeaderCellDef>Date & Time</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="fw-medium">{{ booking.appointmentDate }}</div>
+                            <div class="text-muted small">{{ booking.appointmentTime }}</div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef>Status</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="material-symbols-outlined" [class]="booking.status">
+                                    {{ booking.status === 'confirmed' ? 'check_circle' : booking.status === 'in-progress' ? 'schedule' : 'pending' }}
+                                </i>
+                                <span class="badge" [class]="getStatusBadgeClass(booking.status)">{{ booking.status }}</span>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Payment Column -->
+                    <ng-container matColumnDef="payment">
+                        <th mat-header-cell *matHeaderCellDef>Payment</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <span class="badge" [class]="getPaymentBadgeClass(booking.payment)">{{ booking.payment }}</span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Action Column -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>Action</th>
+                        <td mat-cell *matCellDef="let booking">
+                            <div class="action-buttons d-flex align-items-center">
+                                <button type="button" mat-button (click)="onEditBooking(booking)">
+                                    <i class="material-symbols-outlined">
+                                        edit
+                                    </i>
+                                </button>
+                                <button type="button" mat-button (click)="onChatBooking(booking)">
+                                    <i class="material-symbols-outlined">
+                                        chat
+                                    </i>
+                                </button>
+                                <button type="button" mat-button (click)="onMoreActions(booking)">
+                                    <i class="material-symbols-outlined">
+                                        more_vert
+                                    </i>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <!-- Row shown when there is no matching data. -->
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="9">No data matching the filter "{{input.value}}"</td>
+                    </tr>
+
+                </table>
+            </div>
+            <mat-paginator [pageSizeOptions]="[10]" showFirstLastButtons></mat-paginator>
+        </div>
+        <div *ngIf="loading" class="mt-3">Loading bookings...</div>
+        <div *ngIf="error" class="alert alert-danger mt-2">{{error}}</div>
+    </mat-card-content>
+</mat-card> 

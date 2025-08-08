@@ -1,0 +1,329 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Booking Wizard
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 p-0">
+        <li class="breadcrumb-item d-inline-block position-relative">
+            <a routerLink="/dashboard" class="d-inline-block position-relative">
+                <i class="material-symbols-outlined">
+                    home
+                </i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            Booking
+        </li>
+        <li class="breadcrumb-item d-inline-block position-relative">
+            New Booking
+        </li>
+    </ol>
+</div>
+
+<!-- Booking Wizard -->
+<div class="booking-wizard-container">
+    <mat-stepper #stepper>
+        <!-- Step 1: Select Service -->
+        <mat-step>
+            <ng-template matStepLabel>
+                <div class="d-flex align-items-center">
+                   
+                    <span class="step-title">Select Service</span>
+                </div>
+            </ng-template>
+            <div class="step-content">
+                <h4 class="mb-25">Select Your Service</h4>
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 mb-4" *ngFor="let service of services">
+                        <mat-card class="service-provider-card border-radius d-block bg-white border-0 shadow-none p-3" [class.selected]="service.selected" (click)="selectService(service)">
+                            <mat-card-content>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="service-info">
+                                        <h5 class="mb-2">{{ service.name }}</h5>
+                                        <p class="text-muted mb-2">{{ service.description }}</p>
+                                        <span class="badge text-bg-primary">{{ service.category }}</span>
+                                    </div>
+                                    <div class="service-price text-end">
+                                        <h4 class="text-primary mb-1">${{ service.price }}</h4>
+                                        <div class="d-flex align-items-center text-muted">
+                                            <i class="material-symbols-outlined mr-1">schedule</i>
+                                            <span>{{ service.duration }} min</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button mat-flat-button matStepperNext [disabled]="!selectedService">Next</button>
+                </div>
+            </div>
+        </mat-step>
+
+        <!-- Step 2: Choose Provider -->
+        <mat-step>
+            <ng-template matStepLabel>
+                <div class="d-flex align-items-center">
+                   
+                        <span class="step-title">Choose Provider</span>
+                </div>
+            </ng-template>
+            <div class="step-content">
+                <h4 class="mb-25">Choose Your Provider</h4>
+                <div class="mb-4">
+                    <button mat-button class="auto-assign-btn border-radius d-block bg-light border-0 p-3" (click)="autoAssignProvider()">
+                        <i class="material-symbols-outlined mr-2">auto_awesome</i>
+                       
+                        Auto-assign best available provider
+                    </button>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-lg-12 col-md-12 col-sm-12 mb-4" *ngFor="let provider of providers">
+                        <mat-card class="service-provider-card border-radius d-block bg-white border-0 shadow-none p-3" [class.selected]="provider.selected" (click)="selectProvider(provider)">
+                            <mat-card-content>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mr-4" style="width: 60px; height: 60px;">
+                                        <i class="material-symbols-outlined text-muted">person</i>
+                                    </div>
+                                    <div class="provider-info flex-grow-1">
+                                        <h5 class="mb-2">{{ provider.name }}</h5>
+                                        <p class="text-muted mb-2">Experience: {{ provider.experience }} years</p>
+                                        <div class="d-flex align-items-center mb-3">
+                                            <i class="material-symbols-outlined text-warning mr-2">star</i>
+                                            <span class="text-muted">{{ provider.rating }} rating</span>
+                                        </div>
+                                        <div class="provider-services">
+                                            <span class="badge text-bg-light mr-2 mb-1" *ngFor="let service of provider.services">{{ service }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button mat-button matStepperPrevious class="mr-15">Previous</button>
+                    <button mat-flat-button matStepperNext [disabled]="!selectedProvider">Next</button>
+                </div>
+            </div>
+        </mat-step>
+
+        <!-- Step 3: Pick Date & Time -->
+        <mat-step>
+            <ng-template matStepLabel>
+                <div class="d-flex align-items-center">
+                   
+                    <span class="step-title">Pick Date & Time</span>
+                </div>
+            </ng-template>
+            <div class="step-content">
+                <h4 class="mb-25">Pick Date & Time</h4>
+                <div class="row">
+                    <!-- Date Selection -->
+                    <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                        <h5 class="mb-3">Select Date</h5>
+                        <mat-card class="border-radius d-block bg-white border-0 shadow-none p-4">
+                            <mat-card-content>
+                                <mat-form-field class="w-100">
+                                    <mat-label>Choose a date</mat-label>
+                                    <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" placeholder="Choose a date">
+                                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                                    <mat-datepicker #picker></mat-datepicker>
+                                </mat-form-field>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+
+                    <!-- Time Selection -->
+                    <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                        <h5 class="mb-3">Select Time</h5>
+                        <mat-card class="border-radius d-block bg-white border-0 shadow-none p-4">
+                            <mat-card-content>
+                                <div class="time-slots-grid">
+                                    <div class="time-slot" 
+                                         *ngFor="let timeSlot of timeSlots" 
+                                         [class.available]="timeSlot.available"
+                                         [class.selected]="timeSlot.selected"
+                                         [class.unavailable]="!timeSlot.available"
+                                         (click)="selectTimeSlot(timeSlot)">
+                                        {{ timeSlot.time }}
+                                    </div>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button mat-button matStepperPrevious class="mr-15">Previous</button>
+                    <button mat-flat-button matStepperNext [disabled]="!selectedTime">Next</button>
+                </div>
+            </div>
+        </mat-step>
+
+        <!-- Step 4: Your Details -->
+        <mat-step>
+            <ng-template matStepLabel>
+                <div class="d-flex align-items-center">
+                   
+                    <span class="step-title">Your Details</span>
+                </div>
+            </ng-template>
+            <div class="step-content">
+                <h4 class="mb-25">Your Details</h4>
+                <mat-card class="border-radius d-block bg-white border-0 shadow-none p-4">
+                    <mat-card-content>
+                        <form>
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                                    <div class="form-group">
+                                        <label class="main-label d-block fw-medium text-black mb-2">
+                                            Full Name *
+                                        </label>
+                                        <mat-form-field class="w-100">
+                                            <mat-label>Enter your full name</mat-label>
+                                            <input matInput [(ngModel)]="customerDetails.fullName" name="fullName" placeholder="E.g. John Doe">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+                                    <div class="form-group">
+                                        <label class="main-label d-block fw-medium text-black mb-2">
+                                            Phone Number *
+                                        </label>
+                                        <mat-form-field class="w-100">
+                                            <mat-label>Enter your phone number</mat-label>
+                                            <input matInput [(ngModel)]="customerDetails.phoneNumber" name="phoneNumber" placeholder="E.g. +123 456 7890">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 mb-4">
+                                    <div class="form-group">
+                                        <label class="main-label d-block fw-medium text-black mb-2">
+                                            Email Address *
+                                        </label>
+                                        <mat-form-field class="w-100">
+                                            <mat-label>Enter your email address</mat-label>
+                                            <input matInput [(ngModel)]="customerDetails.email" name="email" placeholder="E.g. john@example.com">
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 mb-4">
+                                    <div class="form-group">
+                                        <label class="main-label d-block fw-medium text-black mb-2">
+                                            Special Notes (Optional)
+                                        </label>
+                                        <mat-form-field class="w-100">
+                                            <mat-label>Any allergies, preferences, or special requests...</mat-label>
+                                            <textarea matInput [(ngModel)]="customerDetails.specialNotes" name="specialNotes" rows="3"></textarea>
+                                        </mat-form-field>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button mat-button matStepperPrevious class="mr-15">Previous</button>
+                                <button mat-flat-button matStepperNext>Next</button>
+                            </div>
+                        </form>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </mat-step>
+
+        <!-- Step 5: Payment -->
+        <mat-step>
+            <ng-template matStepLabel>
+                <div class="d-flex align-items-center">
+                   
+                    <span class="step-title">Payment</span>
+                </div>
+            </ng-template>
+            <div class="step-content">
+                <h4 class="mb-25">Payment & Confirmation</h4>
+                
+                <!-- Booking Summary -->
+                <mat-card class="mb-4 border-radius d-block bg-white border-0 shadow-none p-4">
+                    <mat-card-header class="pb-3">
+                        <mat-card-title>Booking Summary</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="booking-summary">
+                            <div class="summary-item d-flex justify-content-between mb-3">
+                                <span class="text-muted">Service:</span>
+                                <span class="fw-medium">{{ selectedService?.name }}</span>
+                            </div>
+                            <div class="summary-item d-flex justify-content-between mb-3">
+                                <span class="text-muted">Provider:</span>
+                                <span class="fw-medium">{{ selectedProvider?.name }}</span>
+                            </div>
+                            <div class="summary-item d-flex justify-content-between mb-3">
+                                <span class="text-muted">Date & Time:</span>
+                                <span class="fw-medium">{{ getSelectedDateDisplay() }} at {{ selectedTime }}</span>
+                            </div>
+                            <div class="summary-item d-flex justify-content-between mb-3">
+                                <span class="text-muted">Duration:</span>
+                                <span class="fw-medium">{{ selectedService?.duration }} minutes</span>
+                            </div>
+                            <div class="summary-item d-flex justify-content-between pt-3 border-top">
+                                <span class="fw-bold">Total:</span>
+                                <span class="fw-bold text-primary">${{ getTotalPrice() }}</span>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+
+                <!-- Coupon Code -->
+                <div class="mb-4">
+                    <h5 class="mb-3">Coupon Code</h5>
+                    <div class="d-flex">
+                        <mat-form-field class="flex-grow-1 mr-3">
+                            <mat-label>Enter coupon code</mat-label>
+                            <input matInput [(ngModel)]="couponCode" placeholder="Enter coupon code">
+                        </mat-form-field>
+                        <button mat-button (click)="applyCoupon()">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="mb-4">
+                    <h5 class="mb-3">Payment Method</h5>
+                    <div class="payment-methods">
+                        <mat-card class="payment-method-card border-radius d-block bg-white border-0 shadow-none p-3 mb-3" [class.selected]="paymentMethod === 'card'" (click)="paymentMethod = 'card'">
+                            <mat-card-content>
+                                <div class="d-flex align-items-center">
+                                    <i class="material-symbols-outlined mr-3">credit_card</i>
+                                    <span>Credit/Debit Card</span>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                        <mat-card class="payment-method-card border-radius d-block bg-white border-0 shadow-none p-3 mb-3" [class.selected]="paymentMethod === 'apple'" (click)="paymentMethod = 'apple'">
+                            <mat-card-content>
+                                <div class="d-flex align-items-center">
+                                    <i class="material-symbols-outlined mr-3">phone_iphone</i>
+                                    <span>Apple Pay</span>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                        <mat-card class="payment-method-card border-radius d-block bg-white border-0 shadow-none p-3 mb-3" [class.selected]="paymentMethod === 'google'" (click)="paymentMethod = 'google'">
+                            <mat-card-content>
+                                <div class="d-flex align-items-center">
+                                    <i class="material-symbols-outlined mr-3">android</i>
+                                    <span>Google Pay</span>
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button mat-button matStepperPrevious class="mr-15">Previous</button>
+                    <button mat-flat-button (click)="completeBooking()" [disabled]="!paymentMethod">
+                        <i class="material-symbols-outlined mr-1">check</i>
+                        Complete Booking
+                    </button>
+                </div>
+            </div>
+        </mat-step>
+    </mat-stepper>
+</div> 
